@@ -30,12 +30,6 @@ SHOTS = [
         "prompt": "Majula from Dark Souls II. Animate the sea with clearly visible waves rolling toward the shore, foam advancing and receding, and sunset reflections shimmering across the water. Preserve the buildings, character, horizon, and original composition. A light breeze gently stirs distant foliage. Fixed camera, no zoom, no new objects, no cuts, no text."
     },
     {
-        "id": "04-dark-souls-2-estus-flask",
-        "game": "Dark Souls II",
-        "url": "https://gcdn.picsart.com/cloud-storage/e5a9c5be-04bc-43fd-934f-80c0ccac19eb.jpg",
-        "prompt": "Dark Souls II Estus Flask, the healing flask associated with the journey from Majula. Animate a warm amber glow pulsing gently through the flask; liquid highlights shift and glass reflections move naturally. Preserve the exact flask design, silhouette, stopper, colors, and source composition. Slow cinematic push-in, no new props, no hands invented, no morphing, no cuts, no text."
-    },
-    {
         "id": "05-dark-souls-3-amber-estus",
         "game": "Dark Souls III",
         "url": "https://gcdn.picsart.com/cloud-storage/d571c3cd-cd3a-409b-aa4f-bdd2701f1aa2.jpg",
