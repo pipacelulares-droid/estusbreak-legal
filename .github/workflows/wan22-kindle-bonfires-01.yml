@@ -56,3 +56,5 @@ jobs:
 # Trigger using explicit refs/heads raw image URLs.
 
 # Run with fresh signed GitHub download URLs.
+
+# Trigger retry-enabled batch with refreshed signed source links.
