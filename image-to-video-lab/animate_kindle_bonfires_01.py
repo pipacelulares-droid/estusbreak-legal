@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASE = "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/46d43364192be4884b08d4e8115d8444382ab5a6/projects/kindle-bonfires-01/assets/images"
+BASE = "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/refs/heads/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images"
 OUT = Path("output/kindle-bonfires-01")
 PYTHON = sys.executable
 
