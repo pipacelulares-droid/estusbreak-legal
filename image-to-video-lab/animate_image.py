@@ -34,7 +34,10 @@ def main():
     a = ap.parse_args()
     local = Path("input-image")
     try:
-        req = Request(a.image_url, headers={"User-Agent":"EstusBreak-I2V-Lab/0.1"})
+        headers = {"User-Agent":"EstusBreak-I2V-Lab/0.1"}
+        if "api.github.com/repos/" in a.image_url and "/contents/" in a.image_url:
+            headers["Accept"] = "application/vnd.github.raw"
+        req = Request(a.image_url, headers=headers)
         with urlopen(req, timeout=60) as r: local.write_bytes(r.read())
         if local.stat().st_size < 10000 or local.stat().st_size > 8*1024*1024:
             raise RuntimeError("Input image must be between 10 KB and 8 MB.")
