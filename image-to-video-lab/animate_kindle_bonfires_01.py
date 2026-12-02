@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+OUT = Path("output/kindle-bonfires-01")
 PYTHON = sys.executable
 
 SCENES = [
