@@ -52,3 +52,5 @@ jobs:
 # Re-trigger after correcting the experimental branch ref.
 
 # Re-run using immutable source-image commit URLs.
+
+# Trigger using explicit refs/heads raw image URLs.
