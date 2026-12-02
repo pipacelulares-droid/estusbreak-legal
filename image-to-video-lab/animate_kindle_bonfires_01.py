@@ -6,13 +6,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASE = "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/refs/heads/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images"
-OUT = Path("output/kindle-bonfires-01")
 PYTHON = sys.executable
 
 SCENES = [
     {
         "file": "Gemini_Generated_Image_1yizge1yizge1yiz.jpeg",
+        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_1yizge1yizge1yiz.jpeg?token=CWBR3GQ2E6QKMIJHVNJ6NOTLCCQNHAA",
         "name": "scene-01-bonfire-before.mp4",
         "prompt": (
             "Animate this original Dark Souls 1 PlayStation 3 gameplay screenshot with extremely subtle, "
@@ -26,6 +25,7 @@ SCENES = [
     },
     {
         "file": "Gemini_Generated_Image_2rra3o2rra3o2rra.jpeg",
+        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_2rra3o2rra3o2rra.jpeg?token=CWBR3GXVZGK2BVQVTBJZZ5LLCCQNHAA",
         "name": "scene-02-kindling.mp4",
         "prompt": (
             "Animate this original Dark Souls 1 PlayStation 3 gameplay screenshot. Preserve the knight, "
@@ -39,6 +39,7 @@ SCENES = [
     },
     {
         "file": "Gemini_Generated_Image_cahjltcahjltcahj.jpeg",
+        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_cahjltcahjltcahj.jpeg?token=CWBR3GVORY3O7DX3WOI7OQTLCCQNHAA",
         "name": "scene-03-you-died.mp4",
         "prompt": (
             "Animate this humorous Dark Souls 1 PlayStation 3 death-screen meme image. Preserve the exact "
@@ -57,7 +58,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     failures = []
     for index, scene in enumerate(SCENES, 1):
-        url = f"{BASE}/{scene['file']}"
+        url = scene["url"]
         target = OUT / scene["name"]
         print(f"SCENE {index}/3: {scene['file']} -> {target}", flush=True)
         cmd = [
