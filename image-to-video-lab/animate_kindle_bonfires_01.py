@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 OUT = Path("output/kindle-bonfires-01")
@@ -12,7 +13,7 @@ PYTHON = sys.executable
 SCENES = [
     {
         "file": "Gemini_Generated_Image_1yizge1yizge1yiz.jpeg",
-        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_1yizge1yizge1yiz.jpeg?token=CWBR3GQ2E6QKMIJHVNJ6NOTLCCQNHAA",
+        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_1yizge1yizge1yiz.jpeg?token=CWBR3GW3GFP32EV5WRLE4XDLCCQRLAA",
         "name": "scene-01-bonfire-before.mp4",
         "prompt": (
             "Animate this original Dark Souls 1 PlayStation 3 gameplay screenshot with extremely subtle, "
@@ -26,7 +27,7 @@ SCENES = [
     },
     {
         "file": "Gemini_Generated_Image_2rra3o2rra3o2rra.jpeg",
-        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_2rra3o2rra3o2rra.jpeg?token=CWBR3GXVZGK2BVQVTBJZZ5LLCCQNHAA",
+        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_2rra3o2rra3o2rra.jpeg?token=CWBR3GQICVKRPTDCCFESLKLLCCQRLAA",
         "name": "scene-02-kindling.mp4",
         "prompt": (
             "Animate this original Dark Souls 1 PlayStation 3 gameplay screenshot. Preserve the knight, "
@@ -40,7 +41,7 @@ SCENES = [
     },
     {
         "file": "Gemini_Generated_Image_cahjltcahjltcahj.jpeg",
-        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_cahjltcahjltcahj.jpeg?token=CWBR3GVORY3O7DX3WOI7OQTLCCQNHAA",
+        "url": "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images/Gemini_Generated_Image_cahjltcahjltcahj.jpeg?token=CWBR3GTRDTZZHMEQNLD3IITLCCQRLAA",
         "name": "scene-03-you-died.mp4",
         "prompt": (
             "Animate this humorous Dark Souls 1 PlayStation 3 death-screen meme image. Preserve the exact "
@@ -70,8 +71,19 @@ def main() -> int:
             "--steps", "4",
             "--output", str(target),
         ]
-        result = subprocess.run(cmd, check=False)
-        if result.returncode != 0 or not target.exists() or target.stat().st_size < 10000:
+        succeeded = False
+        for attempt in range(1, 3):
+            if target.exists():
+                target.unlink()
+            print(f"ATTEMPT={attempt}/2", flush=True)
+            result = subprocess.run(cmd, check=False)
+            if result.returncode == 0 and target.exists() and target.stat().st_size >= 10000:
+                succeeded = True
+                break
+            if attempt < 2:
+                print("Retrying once after transient Wan Space error...", flush=True)
+                time.sleep(5)
+        if not succeeded:
             failures.append(scene["name"])
             print(f"SCENE_FAILED={scene['name']}", flush=True)
         else:
