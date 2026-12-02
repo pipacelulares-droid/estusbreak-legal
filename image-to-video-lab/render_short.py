@@ -36,7 +36,7 @@ def main():
     inputs += ["-stream_loop","-1","-i",str(music)]
     font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
     filters=[]
-    filters.append("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,trim=duration=2,setpts=PTS-STARTPTS[v0]")
+    filters.append(f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,drawtext=fontfile='{font}':text='DARK SOULS II':fontcolor=white:fontsize=58:borderw=4:bordercolor=black@0.9:x=(w-text_w)/2:y=90,setsar=1,trim=duration=2,setpts=PTS-STARTPTS[v0]")
     labels=[]
     captions=["MAJULA","THE LAST QUIET PLACE","LIGHT YOUR WAY","DARK SOULS II"]
     for i,cap in enumerate(captions,1):
@@ -46,10 +46,10 @@ def main():
           f"zoompan=z='min(1.0+0.0009*on,1.045)':d=1:s=1080x1920:fps=30,"
           f"drawtext=fontfile='{font}':text='{cap}':fontcolor=white:fontsize=64:"
           f"borderw=4:bordercolor=black@0.85:box=1:boxcolor=black@0.35:boxborderw=22:"
-          f"x=(w-text_w)/2:y=150,setsar=1,format=yuv420p,trim=duration=3,setpts=PTS-STARTPTS[{lab}]"
+          f"x=(w-text_w)/2:y=150,drawtext=fontfile='{font}':text='DARK SOULS II':fontcolor=white:fontsize=58:borderw=4:bordercolor=black@0.9:x=(w-text_w)/2:y=90,setsar=1,format=yuv420p,trim=duration=3,setpts=PTS-STARTPTS[{lab}]"
         )
     filters.append("[v0]"+ "".join(labels) + "concat=n=4:v=1:a=0[v]")
-    filters.append("[5:a]atrim=0:11,asetpts=PTS-STARTPTS,volume=0.75,afade=t=out:st=10.5:d=0.5[a]")
+    filters.append("[4:a]atrim=0:11,asetpts=PTS-STARTPTS,volume=0.75,afade=t=out:st=10.5:d=0.5[a]")
     cmd=["ffmpeg","-hide_banner","-y",*inputs,"-filter_complex",";".join(filters),
          "-map","[v]","-map","[a]","-t","11","-r","30","-c:v","libx264","-preset","veryfast",
          "-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",str(a.output)]
