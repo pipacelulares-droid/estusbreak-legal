@@ -1,0 +1,51 @@
+name: Wan 2.2 image-to-video lab
+
+on:
+  push:
+    branches:
+      - main
+      - experiment/wan22-free-i2v
+    paths:
+      - "image-to-video-lab/**"
+      - ".github/workflows/wan22-image-to-video-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wan22-image-to-video-lab
+  cancel-in-progress: false
+
+jobs:
+  animate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install -r image-to-video-lab/requirements.txt
+      - name: Animate the existing Majula illustration with Wan 2.2
+        run: |
+          python image-to-video-lab/animate_image.py \
+            --image-url "https://gcdn.picsart.com/cloud-storage/2987a612-afaf-42ad-9eaa-bec0f5a26e38.jpg" \
+            --prompt "Animate only the ocean: gentle waves roll toward the shore, subtle moving water reflections and a faint breeze in distant foliage. Preserve the original Majula architecture, composition, colors and objects exactly. No camera movement, no zoom, no new objects, no text." \
+            --duration 3.5 --steps 6 --output output/estus-i2v-majula.mp4
+      - name: Validate generated MP4
+        run: |
+          test -s output/estus-i2v-majula.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 output/estus-i2v-majula.mp4
+      - name: Save generated clip for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: estus-wan22-majula-i2v-${{ github.run_id }}
+          path: output/estus-i2v-majula.mp4
+          if-no-files-found: error
+          retention-days: 7
