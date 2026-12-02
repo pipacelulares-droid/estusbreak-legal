@@ -56,6 +56,7 @@ def main():
         with requests.get(f"{SPACE}/gradio_api/call/{FN_NAME}/{event_id}",
                           headers={"Accept":"text/event-stream"},stream=True,timeout=(30,600)) as stream:
             stream.raise_for_status()
+            stream.encoding = "utf-8"
             for event,payload in parse_sse(stream):
                 if event == "error": raise RuntimeError(f"Space error: {payload}")
                 if event != "complete": continue
