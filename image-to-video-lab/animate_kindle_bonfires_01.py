@@ -87,3 +87,5 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 # Trigger dedicated workflow after registering its workflow definition.
+
+# Trigger after workflow commit; source URLs use the immutable upload commit.
