@@ -54,3 +54,5 @@ jobs:
 # Re-run using immutable source-image commit URLs.
 
 # Trigger using explicit refs/heads raw image URLs.
+
+# Run with fresh signed GitHub download URLs.
