@@ -45,7 +45,7 @@ jobs:
       - name: Save generated clip for review
         uses: actions/upload-artifact@v4
         with:
-          name: estus-wan22-majula-i2v-${{ github.run_id }}
-          path: output/estus-i2v-majula.mp4
+          name: estusbreak-dark-souls-ii-short-${{ github.run_id }}
+          path: |\n            output/estus-i2v-majula.mp4\n            output/dark-souls-ii-majula-short.mp4
           if-no-files-found: error
           retention-days: 7
