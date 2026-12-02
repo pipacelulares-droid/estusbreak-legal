@@ -6,7 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASE = "https://raw.githubusercontent.com/pipacelulares-droid/estus-break/experimental/estus-evolution-short/projects/kindle-bonfires-01/assets/images"
+BASE = "https://api.github.com/repos/pipacelulares-droid/estus-break/contents/projects/kindle-bonfires-01/assets/images"
+REF = "experimental%2Festus-evolution-short"
 OUT = Path("output/kindle-bonfires-01")
 PYTHON = sys.executable
 
@@ -57,7 +58,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     failures = []
     for index, scene in enumerate(SCENES, 1):
-        url = f"{BASE}/{scene['file']}"
+        url = f"{BASE}/{scene['file']}?ref={REF}"
         target = OUT / scene["name"]
         print(f"SCENE {index}/3: {scene['file']} -> {target}", flush=True)
         cmd = [
