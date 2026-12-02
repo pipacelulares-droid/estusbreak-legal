@@ -45,7 +45,7 @@ def main():
         paths = up.json()
         if not isinstance(paths,list) or not paths: raise RuntimeError(f"Unexpected upload response: {paths!r}")
         image = {"path":paths[0],"url":f"{SPACE}/gradio_api/file={paths[0]}","orig_name":local.name,
-                 "size":local.stat().st_size,"mime_type":mime,"meta":{"_type":"gradio.FileData"}}
+                 "size":None,"mime_type":None,"meta":{"_type":"gradio.FileData"}}
         data = [image,None,a.prompt,max(1,min(12,a.steps)),NEGATIVE,max(.5,min(4.5,a.duration)),
                 1,1,42,True,6,"UniPCMultistep",3.0,16,False,True]
         job = requests.post(f"{SPACE}/gradio_api/call/{FN_NAME}",json={"data":data},timeout=120)
