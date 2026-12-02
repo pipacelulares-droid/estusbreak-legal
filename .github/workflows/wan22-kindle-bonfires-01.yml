@@ -48,3 +48,5 @@ jobs:
           if [ -f output/kindle-bonfires-01/batch-summary.txt ]; then
             cat output/kindle-bonfires-01/batch-summary.txt
           fi
+
+# Re-trigger after correcting the experimental branch ref.
