@@ -37,7 +37,7 @@ jobs:
           python image-to-video-lab/animate_image.py \
             --image-url "https://gcdn.picsart.com/cloud-storage/2987a612-afaf-42ad-9eaa-bec0f5a26e38.jpg" \
             --prompt "Animate only the ocean: gentle waves roll toward the shore, subtle moving water reflections and a faint breeze in distant foliage. Preserve the original Majula architecture, composition, colors and objects exactly. No camera movement, no zoom, no new objects, no text." \
-            --duration 3.5 --steps 6 --output output/estus-i2v-majula.mp4
+            --duration 2.0 --steps 4 --output output/estus-i2v-majula.mp4
       - name: Validate generated MP4
         run: |
           test -s output/estus-i2v-majula.mp4
