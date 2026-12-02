@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 BASE = "https://api.github.com/repos/pipacelulares-droid/estus-break/contents/projects/kindle-bonfires-01/assets/images"
-REF = "experimental%2Festus-evolution-short"
+REF = "experimental/estus-evolution-short"
 OUT = Path("output/kindle-bonfires-01")
 PYTHON = sys.executable
 
