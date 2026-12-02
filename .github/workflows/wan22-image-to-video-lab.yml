@@ -20,7 +20,7 @@ concurrency:
 jobs:
   animate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,20 +32,26 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           python -m pip install -r image-to-video-lab/requirements.txt
-      - name: Animate the existing Majula illustration with Wan 2.2
+      - name: Generate one low-cost Wan 2.2 motion clip
         run: |
           python image-to-video-lab/animate_image.py \
             --image-url "https://gcdn.picsart.com/cloud-storage/2987a612-afaf-42ad-9eaa-bec0f5a26e38.jpg" \
-            --prompt "Animate only the ocean: gentle waves roll toward the shore, subtle moving water reflections and a faint breeze in distant foliage. Preserve the original Majula architecture, composition, colors and objects exactly. No camera movement, no zoom, no new objects, no text." \
+            --prompt "Majula from Dark Souls II. Animate only the sea: visible small waves travel toward the shore and sunset reflections shimmer. Keep the buildings and all objects unchanged. Fixed camera, no zoom, no new objects, no text." \
             --duration 2.0 --steps 4 --output output/estus-i2v-majula.mp4
-      - name: Validate generated MP4
+      - name: Render the mixed Dark Souls II Short
+        run: |
+          python image-to-video-lab/render_short.py --wan output/estus-i2v-majula.mp4
+      - name: Validate both videos
         run: |
           test -s output/estus-i2v-majula.mp4
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 output/estus-i2v-majula.mp4
-      - name: Save generated clip for review
+          test -s output/dark-souls-ii-majula-short.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 output/dark-souls-ii-majula-short.mp4
+      - name: Save generated videos for review
         uses: actions/upload-artifact@v4
         with:
           name: estusbreak-dark-souls-ii-short-${{ github.run_id }}
-          path: |\n            output/estus-i2v-majula.mp4\n            output/dark-souls-ii-majula-short.mp4
+          path: |
+            output/estus-i2v-majula.mp4
+            output/dark-souls-ii-majula-short.mp4
           if-no-files-found: error
           retention-days: 7
